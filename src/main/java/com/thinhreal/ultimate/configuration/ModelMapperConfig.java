@@ -26,6 +26,7 @@ public class ModelMapperConfig {
                 .addMappings(mapper -> {
                     mapper.map(src -> src.getAddress().getCity(), StudentResponseDTO::setAddressCity);
                     mapper.map(src -> src.getAddress().getStreet(), StudentResponseDTO::setAddressStreet);
+                    mapper.map(src -> src.getAddress().getDistrict(), StudentResponseDTO::setAddressDistrict);
                     // 2. Map FullName
                     mapper.using(ctx -> {
                         StudentEntity s = (StudentEntity) ctx.getSource();

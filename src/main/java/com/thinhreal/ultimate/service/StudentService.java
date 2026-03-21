@@ -46,4 +46,32 @@ public class StudentService {
                 .map(entity -> modelMapper.map(entity, StudentResponseDTO.class))
                 .collect(Collectors.toList());
     }
+    // 3. READ: Tìm 1 sinh viên theo ID
+    public StudentResponseDTO getStudentById(Long id) {
+        StudentEntity entity = studentRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Student not found with ID: " + id));
+        return modelMapper.map(entity, StudentResponseDTO.class);
+    }
+
+    // 4. UPDATE: Cập nhật thông tin (Email, Địa chỉ...)
+    public StudentResponseDTO updateStudent(Long id, StudentRequestDTO request) {
+        StudentEntity existingStudent = studentRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Student not found"));
+
+        // Sức mạnh ModelMapper: Đè dữ liệu từ DTO vào Entity hiện có
+        modelMapper.map(request, existingStudent);
+
+        // Cập nhật thủ công Address (vì đây là Object lồng nhau)
+        Address newAddress = new Address(request.getStreet(), request.getCity(), request.getDistrict());
+        // Lưu ý: Bạn cần thêm @Setter vào StudentEntity để dùng dòng dưới
+        // existingStudent.setAddress(newAddress);
+
+        StudentEntity updatedEntity = studentRepository.save(existingStudent);
+        return modelMapper.map(updatedEntity, StudentResponseDTO.class);
+    }
+
+    // 5. DELETE: Xóa sinh viên
+    public void deleteStudent(Long id) {
+        studentRepository.deleteById(id);
+    }
 }
