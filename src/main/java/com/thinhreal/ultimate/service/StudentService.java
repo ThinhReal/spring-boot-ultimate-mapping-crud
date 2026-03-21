@@ -64,7 +64,7 @@ public class StudentService {
         // Cập nhật thủ công Address (vì đây là Object lồng nhau)
         Address newAddress = new Address(request.getStreet(), request.getCity(), request.getDistrict());
         // Lưu ý: Bạn cần thêm @Setter vào StudentEntity để dùng dòng dưới
-        // existingStudent.setAddress(newAddress);
+         existingStudent.setAddress(newAddress);
 
         StudentEntity updatedEntity = studentRepository.save(existingStudent);
         return modelMapper.map(updatedEntity, StudentResponseDTO.class);

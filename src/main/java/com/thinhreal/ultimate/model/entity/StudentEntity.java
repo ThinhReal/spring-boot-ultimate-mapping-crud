@@ -3,11 +3,14 @@ package com.thinhreal.ultimate.model.entity;
 import com.thinhreal.ultimate.model.value.Address;
 import jakarta.persistence.*;
 import lombok.Getter;
+import lombok.Setter;
 import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "students")
 @Getter
+//
+@Setter
 @NoArgsConstructor
 public class StudentEntity {
 
