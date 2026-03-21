@@ -1,0 +1,27 @@
+package com.thinhreal.ultimate.controller;
+
+import com.thinhreal.ultimate.model.dto.StudentRequestDTO;
+import com.thinhreal.ultimate.model.dto.StudentResponseDTO;
+import com.thinhreal.ultimate.service.StudentService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/v1/students")
+@RequiredArgsConstructor
+public class StudentController {
+
+    private final StudentService studentService;
+
+    @PostMapping
+    public StudentResponseDTO create(@RequestBody StudentRequestDTO request) {
+        return studentService.createStudent(request);
+    }
+
+    @GetMapping
+    public List<StudentResponseDTO> getAll() {
+        return studentService.getAllStudents();
+    }
+}

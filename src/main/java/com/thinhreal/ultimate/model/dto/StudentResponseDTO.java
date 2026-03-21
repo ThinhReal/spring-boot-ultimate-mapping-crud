@@ -1,7 +1,8 @@
 package com.thinhreal.ultimate.model.dto;
 
-import lombok.Data;
-
+import lombok.*;
+@AllArgsConstructor
+@NoArgsConstructor
 @Data
 public class StudentResponseDTO {
     private Long id;
